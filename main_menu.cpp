@@ -4,6 +4,7 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System/Vector2.hpp>
 #include <SFML/Window/Mouse.hpp>
+#include <algorithm>
 
 sf::Font font_welcome("../src/rooster.ttf");
 sf::Font font_btn("../src/quip.otf");
@@ -28,7 +29,7 @@ void animate_welcome_text(sf::RenderWindow *window, const std::string message, c
     text.setFillColor(sf::Color::Black);
 
     const float textWidth = text.getLocalBounds().size.x;
-    const float centerX = (WINDOW_WIDTH - textWidth) / 2.f;
+    const float centerX = (WINDOW_WIDTH_MAIN - textWidth) / 2.f;
 
     slide_object({ centerX, startY }, { centerX, endY }, text, animationClock);
 
@@ -65,7 +66,16 @@ void handleMousePressed(sf::RenderWindow *window, std::vector<Button> &buttons, 
         if (btn.rect.getGlobalBounds().contains(mousePos)) {
             switch(btn.ID) {
                 case 0:
-                window->close();
+                    window_type = 'x';
+                    window->close();
+                    break;
+                case 1:
+                    window_type = 'b';
+                    window->close();
+                    break;
+                case 2:
+                    window_type = 'c';
+                    window->close();
                     break;
             default:
                 break;
@@ -81,12 +91,24 @@ std::vector<Button> mainMenu(sf::RenderWindow *window) {
     sf::Text btn_close_text(font_btn);
     btn_close_text.setString("Exit");
 
-    Button btn_close({ btn_close_text, {450.f, WINDOW_HEIGHT + 100.f }, { 450.f, WINDOW_HEIGHT - 100.f } });
+    Button btn_close({ btn_close_text, {500.f, WINDOW_HEIGHT_MAIN + 100.f }, { 500.f, WINDOW_HEIGHT_MAIN - 100.f } });
     buttons.push_back(btn_close);
 
+    sf::Text btn_blackjack_text(font_btn);
+    btn_blackjack_text.setString("Blackjack");
 
+    Button btn_blackjack({ btn_blackjack_text, { 300.f, WINDOW_HEIGHT_MAIN + 100.f }, {300.f, WINDOW_HEIGHT_MAIN - 100.f }});
+    buttons.push_back(btn_blackjack);
+
+    sf::Text btn_credits_text(font_btn);
+    btn_credits_text.setString("Credits");
+
+    Button btn_credits({ btn_credits_text, { 100.f, WINDOW_HEIGHT_MAIN + 100.f}, { 100.F, WINDOW_HEIGHT_MAIN - 100.f }});
+    buttons.push_back(btn_credits);
 
     animate_buttons(window, btn_close.startPos, btn_close.endPos, btn_close.text);
+    animate_buttons(window, btn_blackjack.startPos, btn_blackjack.endPos, btn_blackjack.text);
+    animate_buttons(window, btn_credits.startPos, btn_credits.endPos, btn_credits.text);
 
     return buttons;
 }

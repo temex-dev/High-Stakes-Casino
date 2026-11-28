@@ -3,7 +3,6 @@
 #include "includes.h"
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System/Vector2.hpp>
-#include <algorithm>
 #include <SFML/Graphics.hpp>
 
 struct Button {
@@ -27,5 +26,6 @@ void animate_welcome_text(sf::RenderWindow *window, const std::string message, c
 [[nodiscard]] std::vector<Button> mainMenu(sf::RenderWindow *window);
 void handleMousePressed(sf::RenderWindow *window, std::vector<Button> &buttons, const sf::Vector2f &mousePos);
 std::vector<Button> mainMenu(sf::RenderWindow *window);
+
 #pragma endregion
 
