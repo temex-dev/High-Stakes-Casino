@@ -46,10 +46,10 @@ int main() {
 							window_type = 'x';
 							Wblackjack.close();
 						}
-
-						Wblackjack.clear(sf::Color::Cyan);
-						Wblackjack.display();
 					}
+
+					Wblackjack.clear(sf::Color::Cyan);
+					Wblackjack.display();
 				}
 			}
 			break;
@@ -64,10 +64,10 @@ int main() {
 							window_type = 'x';
 							Wcredits.close();
 						}
-
-						Wcredits.clear(sf::Color::Magenta);
-						Wcredits.display();
 					}
+
+					Wcredits.clear(sf::Color::Magenta);
+					Wcredits.display();
 				}
 			}
 			case 'x': return 0;
