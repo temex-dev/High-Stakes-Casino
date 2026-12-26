@@ -1,5 +1,5 @@
-#include "includes.h"
 #include "main_menu.h"
+#include "Blackjack/blackjack.h"
 
 int main() {
 	while (true) {
@@ -19,13 +19,13 @@ int main() {
 							window_type = 'x';
 							Wmain_menu.close();
 						}
-
+						//handle clicking buttons
 						if (const auto *mouseButtonPressed = event->getIf<sf::Event::MouseButtonPressed>()) {
 							const sf::Vector2f mousePos{
 							static_cast<float>(mouseButtonPressed->position.x),
 							static_cast<float>(mouseButtonPressed->position.y) };
 
-							handleMousePressed(&Wmain_menu, buttons, mousePos);
+							handleMousePressed_mainMenu(&Wmain_menu, buttons, mousePos);
 						}
 					}
 
@@ -40,15 +40,25 @@ int main() {
 				sf::RenderWindow Wblackjack(sf::VideoMode({ WINDOW_WIDTH_GAME, WINDOW_HEIGHT_GAME }), "Blackjack", sf::Style::Close, sf::State::Fullscreen);
 				Wblackjack.setFramerateLimit(60);
 
+				std::vector<Button> buttons = blackjack(&Wblackjack);
 				while (Wblackjack.isOpen()) {
 					while (const std::optional event = Wblackjack.pollEvent()) {
 						if (event->is<sf::Event::Closed>()) {
 							window_type = 'x';
 							Wblackjack.close();
 						}
+						//handle clicking buttons
+						if (const auto *mouseButtonPressed = event->getIf<sf::Event::MouseButtonPressed>()) {
+							const sf::Vector2f mousePos{
+							static_cast<float>(mouseButtonPressed->position.x),
+							static_cast<float>(mouseButtonPressed->position.y) };
+
+							handleMousePressed_blackjack(&Wblackjack, buttons, mousePos);
+						}
 					}
 
 					Wblackjack.clear(sf::Color::Cyan);
+					static_cast<void>(blackjack(&Wblackjack));
 					Wblackjack.display();
 				}
 			}

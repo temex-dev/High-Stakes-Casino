@@ -1,7 +1,9 @@
 #pragma once
 
 #include "../includes.h"
+#include "../main_menu.h"
 #include <vector>
+#include <SFML/Graphics.hpp>
 
 class Card {
 private:
@@ -23,3 +25,5 @@ public:
     static void setDeck(std::vector<Card>& deck);
 };
 
+std::vector<Button> blackjack(sf::RenderWindow *window);
+void handleMousePressed_blackjack(sf::RenderWindow *window, std::vector<Button> &buttons, const sf::Vector2f &mousePos);
